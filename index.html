@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recomp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0c0f; --panel:#121419; --panel2:#15181f; --line:#23262e;
+    --bone:#eceae3; --mute:#dad8d1; --dim:#b7bac1;
+    --accent:#ff5436; --accent-dim:#ff54361a; --accent-bd:#ff543655;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{background:#000;font-family:'Archivo',sans-serif;}
+  body{display:flex;justify-content:center;}
+  .app{
+    width:100%;max-width:430px;min-height:100dvh;
+    background:radial-gradient(120% 50% at 100% 0%, #1613112e 0%, transparent 55%), var(--bg);
+    color:var(--bone);padding:15px 14px 20px;
+    border-left:1px solid var(--line);border-right:1px solid var(--line);
+  }
+  /* HEADER */
+  header{padding-bottom:10px;border-bottom:1px solid var(--line);}
+  h1{font-family:'Oswald';font-weight:700;font-size:25px;line-height:.92;letter-spacing:.4px;text-transform:uppercase;}
+  h1 span{color:var(--accent);}
+  .sub{font-size:9.5px;color:var(--mute);letter-spacing:.5px;margin-top:5px;text-transform:uppercase;font-weight:600;}
+  /* STAT STRIP — single row of 4 */
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:6px;overflow:hidden;margin:11px 0 4px;}
+  .stat{background:var(--panel);padding:6px 7px 7px;}
+  .stat .k{font-family:'Oswald';font-size:7px;letter-spacing:.7px;color:var(--dim);text-transform:uppercase;font-weight:600;}
+  .stat .v{font-family:'Oswald';font-size:12px;font-weight:600;line-height:1.1;margin-top:2px;}
+  .stat .v em{font-style:normal;color:var(--accent);}
+  /* SECTION TITLES */
+  .sec{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin:17px 0 8px;}
+  .sec::after{content:"";flex:1;height:1px;background:var(--line);}
+  .sec .hint{font-family:'Archivo';font-weight:500;font-size:8.5px;letter-spacing:.3px;color:var(--dim);text-transform:none;}
+  /* DAY CARD */
+  .day{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;}
+  .view{display:flex;align-items:center;gap:9px;padding:8px 10px;min-height:38px;}
+  .chip{font-family:'Oswald';font-weight:700;font-size:11px;letter-spacing:.7px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-bd);border-radius:5px;padding:2px 7px;text-transform:uppercase;flex-shrink:0;}
+  .logtxt{flex:1;font-size:11.5px;line-height:1.28;color:var(--mute);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .editbtn{flex-shrink:0;font-family:'Oswald';font-weight:600;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;
+    color:var(--accent);background:transparent;border:1px solid var(--accent-bd);border-radius:5px;padding:4px 11px;cursor:pointer;transition:background .15s;}
+  .editbtn:active{background:var(--accent-dim);}
+  /* EDITOR */
+  .editor{display:none;padding:8px 10px 9px;border-top:1px solid var(--line);}
+  .day.editing .logtxt,.day.editing .editbtn{display:none;}
+  .day.editing .editor{display:block;}
+  .day.editing .view{padding-bottom:8px;}
+  textarea.inp{
+    width:100%;height:42px;resize:none;
+    background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+    color:var(--bone);font-family:'Archivo';font-size:12px;font-weight:500;line-height:1.4;
+    padding:6px 9px;letter-spacing:.1px;
+  }
+  textarea.inp:focus{outline:none;border-color:var(--accent-bd);background:#181b22;}
+  .erow{display:flex;align-items:center;justify-content:space-between;margin-top:7px;}
+  .cc{font-family:'Oswald';font-size:9px;letter-spacing:.5px;color:var(--dim);}
+  .btns{display:flex;gap:7px;}
+  button.cancel,button.upd{font-family:'Oswald';font-weight:600;font-size:10px;letter-spacing:.9px;text-transform:uppercase;border-radius:6px;padding:6px 14px;cursor:pointer;transition:background .15s,transform .05s;}
+  button.cancel{color:var(--dim);background:transparent;border:1px solid var(--line);}
+  button.cancel:active{transform:scale(.96);}
+  button.upd{color:#0b0c0f;background:var(--accent);border:none;}
+  button.upd:active{transform:scale(.96);}
+  /* STATIC DAY */
+  .day.static .view{min-height:0;}
+  .day.static .f{font-size:11.5px;font-weight:500;line-height:1.2;}
+  .day.refeed{border-color:var(--accent-bd);background:var(--accent-dim);}
+  .day.refeed .f{color:var(--bone);font-weight:600;}
+  /* FEED */
+  .meal{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:baseline;padding:6px 0;border-bottom:1px solid #181b21;}
+  .meal:last-child{border-bottom:none;}
+  .meal .tm{font-family:'Oswald';font-weight:600;font-size:11px;color:var(--accent);letter-spacing:.4px;text-transform:uppercase;}
+  .meal .txt{font-size:11.5px;line-height:1.3;color:var(--bone);}
+  .meal .txt span{color:var(--mute);}
+  .mnote{font-size:10px;color:var(--mute);line-height:1.4;margin-top:8px;padding:9px 10px;background:var(--panel);border-radius:7px;border:1px solid var(--line);}
+  .mnote b{color:var(--bone);font-weight:600;}
+  .mnote .acc{color:var(--accent);font-weight:600;}
+  /* FOOTER */
+  .foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--accent);display:flex;gap:10px;align-items:flex-start;}
+  .foot .tag{font-family:'Oswald';font-weight:700;font-size:10px;letter-spacing:.6px;color:var(--accent);text-transform:uppercase;white-space:nowrap;padding-top:1px;}
+  .foot .txt{font-size:10px;line-height:1.35;color:var(--mute);}
+  .foot .txt b{color:var(--bone);font-weight:600;}
+  #snote{display:block;text-align:center;font-size:8.5px;color:var(--dim);letter-spacing:.2px;margin-top:13px;}
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>KP Recomp <span>Protocol</span></h1>
+      <div class="sub">fat-loss + muscle · 18:6 IF</div>
+    </header>
+
+    <div class="strip">
+      <div class="stat"><div class="k">Window</div><div class="v">12–6<em>pm</em></div></div>
+      <div class="stat"><div class="k">Deficit</div><div class="v"><em>−</em>20–25%</div></div>
+      <div class="stat"><div class="k">Protein/day</div><div class="v">165–200<em>g</em></div></div>
+      <div class="stat"><div class="k">Creatine</div><div class="v">5<em>g</em>/day</div></div>
+    </div>
+
+    <div class="sec">The Week <span class="hint">· tap edit to log sets · 15 min daily</span></div>
+
+    <div class="day edit" data-day="mon">
+      <div class="view"><span class="chip">Mon</span><span class="logtxt" id="v-mon"></span><button class="editbtn" data-day="mon">Edit</button></div>
+      <div class="editor"><textarea class="inp" id="t-mon" rows="2" maxlength="200"></textarea>
+        <div class="erow"><span class="cc" id="c-mon">0/200</span><span class="btns"><button class="cancel" data-day="mon">Cancel</button><button class="upd" data-day="mon">Update</button></span></div></div>
+    </div>
+
+    <div class="day edit" data-day="tue">
+      <div class="view"><span class="chip">Tue</span><span class="logtxt" id="v-tue"></span><button class="editbtn" data-day="tue">Edit</button></div>
+      <div class="editor"><textarea class="inp" id="t-tue" rows="2" maxlength="200"></textarea>
+        <div class="erow"><span class="cc" id="c-tue">0/200</span><span class="btns"><button class="cancel" data-day="tue">Cancel</button><button class="upd" data-day="tue">Update</button></span></div></div>
+    </div>
+
+    <div class="day edit" data-day="wed">
+      <div class="view"><span class="chip">Wed</span><span class="logtxt" id="v-wed"></span><button class="editbtn" data-day="wed">Edit</button></div>
+      <div class="editor"><textarea class="inp" id="t-wed" rows="2" maxlength="200"></textarea>
+        <div class="erow"><span class="cc" id="c-wed">0/200</span><span class="btns"><button class="cancel" data-day="wed">Cancel</button><button class="upd" data-day="wed">Update</button></span></div></div>
+    </div>
+
+    <div class="day edit" data-day="thu">
+      <div class="view"><span class="chip">Thu</span><span class="logtxt" id="v-thu"></span><button class="editbtn" data-day="thu">Edit</button></div>
+      <div class="editor"><textarea class="inp" id="t-thu" rows="2" maxlength="200"></textarea>
+        <div class="erow"><span class="cc" id="c-thu">0/200</span><span class="btns"><button class="cancel" data-day="thu">Cancel</button><button class="upd" data-day="thu">Update</button></span></div></div>
+    </div>
+
+    <div class="day edit" data-day="fri">
+      <div class="view"><span class="chip">Fri</span><span class="logtxt" id="v-fri"></span><button class="editbtn" data-day="fri">Edit</button></div>
+      <div class="editor"><textarea class="inp" id="t-fri" rows="2" maxlength="200"></textarea>
+        <div class="erow"><span class="cc" id="c-fri">0/200</span><span class="btns"><button class="cancel" data-day="fri">Cancel</button><button class="upd" data-day="fri">Update</button></span></div></div>
+    </div>
+
+    <div class="day static refeed"><div class="view"><span class="chip">Sat</span><span class="f">Explosive / heavy lifting — carb fuelled</span></div></div>
+    <div class="day static"><div class="view"><span class="chip">Sun</span><span class="f">Light full-body / fun / mobility</span></div></div>
+
+    <div class="sec">Feed <span class="hint">· 12–6pm window</span></div>
+    <div class="meal"><div class="tm">AM</div><div class="txt">Coffee + MCT oil + cinnamon <span>(fasted)</span></div></div>
+    <div class="meal"><div class="tm">12pm</div><div class="txt">Lunch — <b>200g steak + big ¼ chicken + 3 eggs</b></div></div>
+    <div class="meal"><div class="tm">6pm</div><div class="txt">Dinner — <b>200g steak + big ¼ chicken + 3 eggs</b> <span>+ greens</span></div></div>
+    <div class="meal"><div class="tm">Night</div><div class="txt">Rooibos + chamomile tea <span>(sleep)</span></div></div>
+    <div class="mnote"><span class="acc">Deficit days:</span> low carb, <b>fats moderate</b> (not lean — protects hormones). &nbsp;<span class="acc">Sat refeed:</span> rice up around the heavy lift, <b>fats down</b>.</div>
+
+    <div class="foot">
+      <div class="tag">Kill switch</div>
+      <div class="txt">Big lifts trending <b>down</b> week/week = deficit too steep → <b>ease off, don't train harder.</b> Autoregulate on Oura readiness.</div>
+    </div>
+
+    <span id="snote">Edits save to this device.</span>
+  </div>
+
+<script>
+  var SEEDS={
+    mon:"Quad machine 5×10",
+    tue:"DB incline bench press + overhead press",
+    wed:"Pull — row + pulldown",
+    thu:"Kettlebell swings",
+    fri:"Bicep curls + triceps"
+  };
+  var DAYS=Object.keys(SEEDS);
+  var KEY="recomp_log_v1";
+  var store={}, storageOK=true;
+  try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); }catch(e){ storageOK=false; }
+  try{ if(storageOK){ var r=localStorage.getItem(KEY); if(r) store=JSON.parse(r); } }catch(e){ store={}; }
+  function persist(){ if(!storageOK) return; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+  function val(d){ return (store[d]!==undefined && store[d]!==null)?store[d]:SEEDS[d]; }
+  function count(d){ var ta=document.getElementById("t-"+d); document.getElementById("c-"+d).textContent=ta.value.length+"/200"; }
+  function render(d){ var t=val(d); document.getElementById("v-"+d).textContent = t.trim()?t:"—"; }
+  function card(d){ return document.querySelector('.day[data-day="'+d+'"]'); }
+
+  function closeAll(){
+    document.querySelectorAll(".day.editing").forEach(function(c){
+      var d=c.getAttribute("data-day");
+      document.getElementById("t-"+d).value=val(d); count(d);
+      c.classList.remove("editing");
+    });
+  }
+  function openEdit(d){
+    closeAll();
+    var ta=document.getElementById("t-"+d);
+    ta.value=val(d); count(d);
+    card(d).classList.add("editing");
+    ta.focus();
+  }
+
+  DAYS.forEach(function(d){ render(d); });
+
+  document.querySelectorAll(".editbtn").forEach(function(b){
+    b.addEventListener("click",function(){ openEdit(b.getAttribute("data-day")); });
+  });
+  document.querySelectorAll(".cancel").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=b.getAttribute("data-day");
+      document.getElementById("t-"+d).value=val(d); count(d);
+      card(d).classList.remove("editing");
+    });
+  });
+  document.querySelectorAll(".upd").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=b.getAttribute("data-day");
+      store[d]=document.getElementById("t-"+d).value; persist();
+      render(d); card(d).classList.remove("editing");
+    });
+  });
+  DAYS.forEach(function(d){
+    document.getElementById("t-"+d).addEventListener("input",function(){ count(d); });
+  });
+
+  if(!storageOK){ document.getElementById("snote").textContent="Preview only — saves work once deployed/opened from file."; }
+</script>
+</body>
+</html>
