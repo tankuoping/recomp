@@ -22,191 +22,288 @@
     color:var(--bone);padding:15px 14px 20px;
     border-left:1px solid var(--line);border-right:1px solid var(--line);
   }
+  .unit{position:relative;}
+  /* edit affordances */
+  .pencil{position:absolute;top:8px;right:8px;width:25px;height:25px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent);background:#11131a;border:1px solid var(--accent-bd);border-radius:6px;cursor:pointer;z-index:3;}
+  .pencil:active{background:var(--accent-dim);}
+  .pencil.pin{position:static;width:22px;height:22px;font-size:11px;flex-shrink:0;}
+  .app.hideedits .pencil,.app.hideedits .editbtn{display:none!important;}
+  .unit.editing .pencil{display:none;}
+  .unit.editing .disp{display:none;}
+  .editor{display:none;}
+  .unit.editing .editor{display:block;}
+  /* editor internals */
+  .el{font-family:'Oswald';font-size:8px;letter-spacing:.8px;color:var(--dim);text-transform:uppercase;font-weight:600;display:block;margin:7px 0 3px;}
+  .inp{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--bone);font-family:'Archivo';font-size:12px;font-weight:500;line-height:1.4;padding:6px 9px;letter-spacing:.1px;}
+  .inp:focus{outline:none;border-color:var(--accent-bd);background:#181b22;}
+  input.inp{height:33px;}
+  textarea.inp{height:42px;resize:none;}
+  .srow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;}
+  .erow{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  .cc{font-family:'Oswald';font-size:9px;letter-spacing:.5px;color:var(--dim);}
+  .btns{display:flex;gap:7px;margin-left:auto;}
+  button.cancel,button.upd{font-family:'Oswald';font-weight:600;font-size:10px;letter-spacing:.9px;text-transform:uppercase;border-radius:6px;padding:6px 14px;cursor:pointer;}
+  button.cancel{color:var(--dim);background:transparent;border:1px solid var(--line);}
+  button.upd{color:#0b0c0f;background:var(--accent);border:none;}
+  button.cancel:active,button.upd:active{transform:scale(.96);}
   /* HEADER */
-  header{padding-bottom:10px;border-bottom:1px solid var(--line);}
+  header{padding:0 30px 10px 0;border-bottom:1px solid var(--line);}
   h1{font-family:'Oswald';font-weight:700;font-size:25px;line-height:.92;letter-spacing:.4px;text-transform:uppercase;}
-  h1 span{color:var(--accent);}
+  h1 .ac{color:var(--accent);}
   .sub{font-size:9.5px;color:var(--mute);letter-spacing:.5px;margin-top:5px;text-transform:uppercase;font-weight:600;}
-  /* STAT STRIP — single row of 4 */
-  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:6px;overflow:hidden;margin:11px 0 4px;}
+  header .editor{padding-top:4px;}
+  /* STAT STRIP */
+  .uhead{display:flex;justify-content:flex-end;margin:9px 0 3px;}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:6px;overflow:hidden;}
   .stat{background:var(--panel);padding:6px 7px 7px;}
   .stat .k{font-family:'Oswald';font-size:7px;letter-spacing:.7px;color:var(--dim);text-transform:uppercase;font-weight:600;}
-  .stat .v{font-family:'Oswald';font-size:12px;font-weight:600;line-height:1.1;margin-top:2px;}
-  .stat .v em{font-style:normal;color:var(--accent);}
+  .stat .v{font-family:'Oswald';font-size:12px;font-weight:600;line-height:1.1;margin-top:2px;color:var(--accent);}
   /* SECTION TITLES */
-  .sec{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin:17px 0 8px;}
-  .sec::after{content:"";flex:1;height:1px;background:var(--line);}
-  .sec .hint{font-family:'Archivo';font-weight:500;font-size:8.5px;letter-spacing:.3px;color:var(--dim);text-transform:none;}
+  .sec{display:flex;align-items:center;gap:8px;margin:17px 0 8px;}
+  .sec .t{font-family:'Oswald';font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);}
+  .sec .hint{font-size:8.5px;letter-spacing:.3px;color:var(--dim);}
+  .sec .line{flex:1;height:1px;background:var(--line);}
   /* DAY CARD */
   .day{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;}
   .view{display:flex;align-items:center;gap:9px;padding:8px 10px;min-height:38px;}
   .chip{font-family:'Oswald';font-weight:700;font-size:11px;letter-spacing:.7px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-bd);border-radius:5px;padding:2px 7px;text-transform:uppercase;flex-shrink:0;}
-  .logtxt{flex:1;font-size:11.5px;line-height:1.28;color:var(--mute);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .editbtn{flex-shrink:0;font-family:'Oswald';font-weight:600;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;
-    color:var(--accent);background:transparent;border:1px solid var(--accent-bd);border-radius:5px;padding:4px 11px;cursor:pointer;transition:background .15s;}
+  .logtxt{flex:1;font-size:11.5px;line-height:1.28;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .editbtn{flex-shrink:0;font-family:'Oswald';font-weight:600;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--accent);background:transparent;border:1px solid var(--accent-bd);border-radius:5px;padding:4px 11px;cursor:pointer;}
   .editbtn:active{background:var(--accent-dim);}
-  /* EDITOR */
-  .editor{display:none;padding:8px 10px 9px;border-top:1px solid var(--line);}
+  .day .editor{padding:0 10px 9px;}
+  .day.editing .view{padding-bottom:8px;}
   .day.editing .logtxt,.day.editing .editbtn{display:none;}
   .day.editing .editor{display:block;}
-  .day.editing .view{padding-bottom:8px;}
-  textarea.inp{
-    width:100%;height:42px;resize:none;
-    background:var(--panel2);border:1px solid var(--line);border-radius:6px;
-    color:var(--bone);font-family:'Archivo';font-size:12px;font-weight:500;line-height:1.4;
-    padding:6px 9px;letter-spacing:.1px;
-  }
-  textarea.inp:focus{outline:none;border-color:var(--accent-bd);background:#181b22;}
-  .erow{display:flex;align-items:center;justify-content:space-between;margin-top:7px;}
-  .cc{font-family:'Oswald';font-size:9px;letter-spacing:.5px;color:var(--dim);}
-  .btns{display:flex;gap:7px;}
-  button.cancel,button.upd{font-family:'Oswald';font-weight:600;font-size:10px;letter-spacing:.9px;text-transform:uppercase;border-radius:6px;padding:6px 14px;cursor:pointer;transition:background .15s,transform .05s;}
-  button.cancel{color:var(--dim);background:transparent;border:1px solid var(--line);}
-  button.cancel:active{transform:scale(.96);}
-  button.upd{color:#0b0c0f;background:var(--accent);border:none;}
-  button.upd:active{transform:scale(.96);}
-  /* STATIC DAY */
-  .day.static .view{min-height:0;}
-  .day.static .f{font-size:11.5px;font-weight:500;line-height:1.2;}
-  .day.refeed{border-color:var(--accent-bd);background:var(--accent-dim);}
-  .day.refeed .f{color:var(--bone);font-weight:600;}
+  .day.weekend{border-color:var(--accent-bd);background:var(--accent-dim);}
   /* FEED */
-  .meal{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:baseline;padding:6px 0;border-bottom:1px solid #181b21;}
-  .meal:last-child{border-bottom:none;}
+  .meal{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:baseline;padding:6px 26px 6px 0;border-bottom:1px solid #181b21;}
   .meal .tm{font-family:'Oswald';font-weight:600;font-size:11px;color:var(--accent);letter-spacing:.4px;text-transform:uppercase;}
   .meal .txt{font-size:11.5px;line-height:1.3;color:var(--bone);}
-  .meal .txt span{color:var(--mute);}
-  .mnote{font-size:10px;color:var(--mute);line-height:1.4;margin-top:8px;padding:9px 10px;background:var(--panel);border-radius:7px;border:1px solid var(--line);}
-  .mnote b{color:var(--bone);font-weight:600;}
-  .mnote .acc{color:var(--accent);font-weight:600;}
+  .meal .pencil{top:4px;}
+  .meal .editor{grid-column:1/3;padding-right:0;}
+  .mnote{font-size:10px;color:var(--mute);line-height:1.4;margin-top:8px;padding:9px 30px 9px 10px;background:var(--panel);border-radius:7px;border:1px solid var(--line);}
+  .mnote .editor{margin-top:7px;}
   /* FOOTER */
-  .foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--accent);display:flex;gap:10px;align-items:flex-start;}
+  .foot{margin-top:16px;padding:10px 30px 0 0;border-top:1px solid var(--accent);display:flex;gap:10px;align-items:flex-start;}
   .foot .tag{font-family:'Oswald';font-weight:700;font-size:10px;letter-spacing:.6px;color:var(--accent);text-transform:uppercase;white-space:nowrap;padding-top:1px;}
   .foot .txt{font-size:10px;line-height:1.35;color:var(--mute);}
-  .foot .txt b{color:var(--bone);font-weight:600;}
-  #snote{display:block;text-align:center;font-size:8.5px;color:var(--dim);letter-spacing:.2px;margin-top:13px;}
+  .foot .pencil{top:10px;}
+  .foot .editor{margin-top:8px;width:100%;}
+  #toggle{width:100%;margin-top:18px;font-family:'Oswald';font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--bone);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px;cursor:pointer;}
+  #toggle:active{background:#181b22;}
+  #snote{display:block;text-align:center;font-size:8.5px;color:var(--dim);letter-spacing:.2px;margin-top:11px;}
 </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>KP Recomp <span>Protocol</span></h1>
-      <div class="sub">fat-loss + muscle · 18:6 IF</div>
+  <div class="app" id="app">
+
+    <header class="unit" data-unit="header">
+      <button class="pencil" data-unit="header">✎</button>
+      <div class="disp">
+        <h1><span id="d-title">KP Recomp</span> <span class="ac" id="d-accent">Protocol</span></h1>
+        <div class="sub" id="d-sub">fat-loss + muscle · 18:6 IF</div>
+      </div>
+      <div class="editor">
+        <span class="el">Title</span><input class="inp" id="i-title">
+        <span class="el">Accent word</span><input class="inp" id="i-accent">
+        <span class="el">Subtitle</span><input class="inp" id="i-sub">
+        <div class="erow"><span class="btns"><button class="cancel" data-unit="header">Cancel</button><button class="upd" data-unit="header">Update</button></span></div>
+      </div>
     </header>
 
-    <div class="strip">
-      <div class="stat"><div class="k">Window</div><div class="v">12–6<em>pm</em></div></div>
-      <div class="stat"><div class="k">Deficit</div><div class="v"><em>−</em>20–25%</div></div>
-      <div class="stat"><div class="k">Protein/day</div><div class="v">165–200<em>g</em></div></div>
-      <div class="stat"><div class="k">Creatine</div><div class="v">5<em>g</em>/day</div></div>
+    <div class="unit" data-unit="stats">
+      <div class="disp">
+        <div class="uhead"><button class="pencil pin" data-unit="stats">✎</button></div>
+        <div class="strip">
+          <div class="stat"><div class="k" id="d-w_k">Window</div><div class="v" id="d-w_v">12–6pm</div></div>
+          <div class="stat"><div class="k" id="d-d_k">Deficit</div><div class="v" id="d-d_v">−20–25%</div></div>
+          <div class="stat"><div class="k" id="d-p_k">Protein/day</div><div class="v" id="d-p_v">165–200g</div></div>
+          <div class="stat"><div class="k" id="d-c_k">Creatine</div><div class="v" id="d-c_v">5g/day</div></div>
+        </div>
+      </div>
+      <div class="editor">
+        <span class="el">Label / value</span>
+        <div class="srow"><input class="inp" id="i-w_k"><input class="inp" id="i-w_v"></div>
+        <div class="srow"><input class="inp" id="i-d_k"><input class="inp" id="i-d_v"></div>
+        <div class="srow"><input class="inp" id="i-p_k"><input class="inp" id="i-p_v"></div>
+        <div class="srow"><input class="inp" id="i-c_k"><input class="inp" id="i-c_v"></div>
+        <div class="erow"><span class="btns"><button class="cancel" data-unit="stats">Cancel</button><button class="upd" data-unit="stats">Update</button></span></div>
+      </div>
     </div>
 
-    <div class="sec">The Week <span class="hint">· tap edit to log sets · 15 min daily</span></div>
-
-    <div class="day edit" data-day="mon">
-      <div class="view"><span class="chip">Mon</span><span class="logtxt" id="v-mon"></span><button class="editbtn" data-day="mon">Edit</button></div>
-      <div class="editor"><textarea class="inp" id="t-mon" rows="2" maxlength="200"></textarea>
-        <div class="erow"><span class="cc" id="c-mon">0/200</span><span class="btns"><button class="cancel" data-day="mon">Cancel</button><button class="upd" data-day="mon">Update</button></span></div></div>
+    <div class="unit" data-unit="sec1">
+      <div class="sec disp"><span class="t" id="d-s1t">The Week</span><span class="hint" id="d-s1h">· tap edit to log sets · 15 min daily</span><button class="pencil pin" data-unit="sec1">✎</button><span class="line"></span></div>
+      <div class="editor">
+        <span class="el">Section title</span><input class="inp" id="i-s1t">
+        <span class="el">Hint</span><input class="inp" id="i-s1h">
+        <div class="erow"><span class="btns"><button class="cancel" data-unit="sec1">Cancel</button><button class="upd" data-unit="sec1">Update</button></span></div>
+      </div>
     </div>
 
-    <div class="day edit" data-day="tue">
-      <div class="view"><span class="chip">Tue</span><span class="logtxt" id="v-tue"></span><button class="editbtn" data-day="tue">Edit</button></div>
-      <div class="editor"><textarea class="inp" id="t-tue" rows="2" maxlength="200"></textarea>
-        <div class="erow"><span class="cc" id="c-tue">0/200</span><span class="btns"><button class="cancel" data-day="tue">Cancel</button><button class="upd" data-day="tue">Update</button></span></div></div>
+    <!-- DAYS -->
+    <div class="day" data-unit="mon">
+      <div class="view"><span class="chip" id="d-mon_c">Mon</span><span class="logtxt" id="d-mon"></span><button class="editbtn" data-unit="mon">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-mon_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-mon" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-mon">0/200</span><span class="btns"><button class="cancel" data-unit="mon">Cancel</button><button class="upd" data-unit="mon">Update</button></span></div></div>
+    </div>
+    <div class="day" data-unit="tue">
+      <div class="view"><span class="chip" id="d-tue_c">Tue</span><span class="logtxt" id="d-tue"></span><button class="editbtn" data-unit="tue">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-tue_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-tue" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-tue">0/200</span><span class="btns"><button class="cancel" data-unit="tue">Cancel</button><button class="upd" data-unit="tue">Update</button></span></div></div>
+    </div>
+    <div class="day" data-unit="wed">
+      <div class="view"><span class="chip" id="d-wed_c">Wed</span><span class="logtxt" id="d-wed"></span><button class="editbtn" data-unit="wed">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-wed_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-wed" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-wed">0/200</span><span class="btns"><button class="cancel" data-unit="wed">Cancel</button><button class="upd" data-unit="wed">Update</button></span></div></div>
+    </div>
+    <div class="day" data-unit="thu">
+      <div class="view"><span class="chip" id="d-thu_c">Thu</span><span class="logtxt" id="d-thu"></span><button class="editbtn" data-unit="thu">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-thu_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-thu" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-thu">0/200</span><span class="btns"><button class="cancel" data-unit="thu">Cancel</button><button class="upd" data-unit="thu">Update</button></span></div></div>
+    </div>
+    <div class="day" data-unit="fri">
+      <div class="view"><span class="chip" id="d-fri_c">Fri</span><span class="logtxt" id="d-fri"></span><button class="editbtn" data-unit="fri">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-fri_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-fri" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-fri">0/200</span><span class="btns"><button class="cancel" data-unit="fri">Cancel</button><button class="upd" data-unit="fri">Update</button></span></div></div>
+    </div>
+    <div class="day weekend" data-unit="sat">
+      <div class="view"><span class="chip" id="d-sat_c">Sat</span><span class="logtxt" id="d-sat"></span><button class="editbtn" data-unit="sat">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-sat_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-sat" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-sat">0/200</span><span class="btns"><button class="cancel" data-unit="sat">Cancel</button><button class="upd" data-unit="sat">Update</button></span></div></div>
+    </div>
+    <div class="day weekend" data-unit="sun">
+      <div class="view"><span class="chip" id="d-sun_c">Sun</span><span class="logtxt" id="d-sun"></span><button class="editbtn" data-unit="sun">Edit</button></div>
+      <div class="editor"><span class="el">Label</span><input class="inp" id="i-sun_c" maxlength="14"><span class="el">Exercise / sets</span><textarea class="inp" id="i-sun" rows="2" maxlength="200"></textarea><div class="erow"><span class="cc" id="c-sun">0/200</span><span class="btns"><button class="cancel" data-unit="sun">Cancel</button><button class="upd" data-unit="sun">Update</button></span></div></div>
     </div>
 
-    <div class="day edit" data-day="wed">
-      <div class="view"><span class="chip">Wed</span><span class="logtxt" id="v-wed"></span><button class="editbtn" data-day="wed">Edit</button></div>
-      <div class="editor"><textarea class="inp" id="t-wed" rows="2" maxlength="200"></textarea>
-        <div class="erow"><span class="cc" id="c-wed">0/200</span><span class="btns"><button class="cancel" data-day="wed">Cancel</button><button class="upd" data-day="wed">Update</button></span></div></div>
+    <div class="unit" data-unit="sec2">
+      <div class="sec disp"><span class="t" id="d-s2t">Feed</span><span class="hint" id="d-s2h">· 12–6pm window</span><button class="pencil pin" data-unit="sec2">✎</button><span class="line"></span></div>
+      <div class="editor">
+        <span class="el">Section title</span><input class="inp" id="i-s2t">
+        <span class="el">Hint</span><input class="inp" id="i-s2h">
+        <div class="erow"><span class="btns"><button class="cancel" data-unit="sec2">Cancel</button><button class="upd" data-unit="sec2">Update</button></span></div>
+      </div>
     </div>
 
-    <div class="day edit" data-day="thu">
-      <div class="view"><span class="chip">Thu</span><span class="logtxt" id="v-thu"></span><button class="editbtn" data-day="thu">Edit</button></div>
-      <div class="editor"><textarea class="inp" id="t-thu" rows="2" maxlength="200"></textarea>
-        <div class="erow"><span class="cc" id="c-thu">0/200</span><span class="btns"><button class="cancel" data-day="thu">Cancel</button><button class="upd" data-day="thu">Update</button></span></div></div>
+    <!-- MEALS -->
+    <div class="meal unit" data-unit="am">
+      <button class="pencil" data-unit="am">✎</button>
+      <div class="tm disp" id="d-am_t">AM</div><div class="txt disp" id="d-am">Coffee + MCT oil + cinnamon (fasted)</div>
+      <div class="editor"><span class="el">Time / item</span><div class="srow"><input class="inp" id="i-am_t"><input class="inp" id="i-am"></div><div class="erow"><span class="btns"><button class="cancel" data-unit="am">Cancel</button><button class="upd" data-unit="am">Update</button></span></div></div>
+    </div>
+    <div class="meal unit" data-unit="lunch">
+      <button class="pencil" data-unit="lunch">✎</button>
+      <div class="tm disp" id="d-l_t">12pm</div><div class="txt disp" id="d-l">Lunch — 200g steak + big ¼ chicken + 3 eggs</div>
+      <div class="editor"><span class="el">Time / item</span><div class="srow"><input class="inp" id="i-l_t"><input class="inp" id="i-l"></div><div class="erow"><span class="btns"><button class="cancel" data-unit="lunch">Cancel</button><button class="upd" data-unit="lunch">Update</button></span></div></div>
+    </div>
+    <div class="meal unit" data-unit="din">
+      <button class="pencil" data-unit="din">✎</button>
+      <div class="tm disp" id="d-din_t">6pm</div><div class="txt disp" id="d-din">Dinner — 200g steak + big ¼ chicken + 3 eggs + greens</div>
+      <div class="editor"><span class="el">Time / item</span><div class="srow"><input class="inp" id="i-din_t"><input class="inp" id="i-din"></div><div class="erow"><span class="btns"><button class="cancel" data-unit="din">Cancel</button><button class="upd" data-unit="din">Update</button></span></div></div>
+    </div>
+    <div class="meal unit" data-unit="night">
+      <button class="pencil" data-unit="night">✎</button>
+      <div class="tm disp" id="d-ni_t">Night</div><div class="txt disp" id="d-ni">Rooibos + chamomile tea (sleep)</div>
+      <div class="editor"><span class="el">Time / item</span><div class="srow"><input class="inp" id="i-ni_t"><input class="inp" id="i-ni"></div><div class="erow"><span class="btns"><button class="cancel" data-unit="night">Cancel</button><button class="upd" data-unit="night">Update</button></span></div></div>
     </div>
 
-    <div class="day edit" data-day="fri">
-      <div class="view"><span class="chip">Fri</span><span class="logtxt" id="v-fri"></span><button class="editbtn" data-day="fri">Edit</button></div>
-      <div class="editor"><textarea class="inp" id="t-fri" rows="2" maxlength="200"></textarea>
-        <div class="erow"><span class="cc" id="c-fri">0/200</span><span class="btns"><button class="cancel" data-day="fri">Cancel</button><button class="upd" data-day="fri">Update</button></span></div></div>
+    <div class="mnote unit" data-unit="mnote">
+      <button class="pencil" data-unit="mnote">✎</button>
+      <span class="disp" id="d-mnote">Deficit days: low carb, fats moderate (not lean — protects hormones).  Sat refeed: rice up around the heavy lift, fats down.</span>
+      <div class="editor"><span class="el">Note</span><textarea class="inp" id="i-mnote" rows="3" maxlength="300" style="height:62px"></textarea><div class="erow"><span class="btns"><button class="cancel" data-unit="mnote">Cancel</button><button class="upd" data-unit="mnote">Update</button></span></div></div>
     </div>
 
-    <div class="day static refeed"><div class="view"><span class="chip">Sat</span><span class="f">Explosive / heavy lifting — carb fuelled</span></div></div>
-    <div class="day static"><div class="view"><span class="chip">Sun</span><span class="f">Light full-body / fun / mobility</span></div></div>
-
-    <div class="sec">Feed <span class="hint">· 12–6pm window</span></div>
-    <div class="meal"><div class="tm">AM</div><div class="txt">Coffee + MCT oil + cinnamon <span>(fasted)</span></div></div>
-    <div class="meal"><div class="tm">12pm</div><div class="txt">Lunch — <b>200g steak + big ¼ chicken + 3 eggs</b></div></div>
-    <div class="meal"><div class="tm">6pm</div><div class="txt">Dinner — <b>200g steak + big ¼ chicken + 3 eggs</b> <span>+ greens</span></div></div>
-    <div class="meal"><div class="tm">Night</div><div class="txt">Rooibos + chamomile tea <span>(sleep)</span></div></div>
-    <div class="mnote"><span class="acc">Deficit days:</span> low carb, <b>fats moderate</b> (not lean — protects hormones). &nbsp;<span class="acc">Sat refeed:</span> rice up around the heavy lift, <b>fats down</b>.</div>
-
-    <div class="foot">
-      <div class="tag">Kill switch</div>
-      <div class="txt">Big lifts trending <b>down</b> week/week = deficit too steep → <b>ease off, don't train harder.</b> Autoregulate on Oura readiness.</div>
+    <div class="foot unit" data-unit="ks">
+      <button class="pencil" data-unit="ks">✎</button>
+      <div class="tag disp" id="d-ks_tag">Kill switch</div>
+      <div class="txt disp" id="d-ks">Big lifts trending down week/week = deficit too steep → ease off, don't train harder. Autoregulate on Oura readiness.</div>
+      <div class="editor"><span class="el">Tag</span><input class="inp" id="i-ks_tag"><span class="el">Text</span><textarea class="inp" id="i-ks" rows="3" maxlength="300" style="height:62px"></textarea><div class="erow"><span class="btns"><button class="cancel" data-unit="ks">Cancel</button><button class="upd" data-unit="ks">Update</button></span></div></div>
     </div>
 
+    <button id="toggle">Hide Edit Buttons</button>
     <span id="snote">Edits save to this device.</span>
   </div>
 
 <script>
   var SEEDS={
-    mon:"Quad machine 5×10",
-    tue:"DB incline bench press + overhead press",
-    wed:"Pull — row + pulldown",
-    thu:"Kettlebell swings",
-    fri:"Bicep curls + triceps"
+    title:"KP Recomp", accent:"Protocol", sub:"fat-loss + muscle · 18:6 IF",
+    w_k:"Window", w_v:"12–6pm", d_k:"Deficit", d_v:"−20–25%",
+    p_k:"Protein/day", p_v:"165–200g", c_k:"Creatine", c_v:"5g/day",
+    s1t:"The Week", s1h:"· tap edit to log sets · 15 min daily",
+    mon_c:"Mon", mon:"Quad machine 5×10 (70kg)",
+    tue_c:"Tue", tue:"DB incline bench press + overhead press OR 5x5 push-ups",
+    wed_c:"Wed", wed:"Pull downs 5x10x kg",
+    thu_c:"Thu", thu:"Kettlebell swings 3x20x16kg",
+    fri_c:"Fri", fri:"Bicep curls + triceps",
+    sat_c:"Sat", sat:"Explosive / heavy lifting — carb fuelled",
+    sun_c:"Sun", sun:"Light full-body / fun / mobility",
+    s2t:"Feed", s2h:"· 12–6pm window",
+    am_t:"AM", am:"Coffee + MCT oil + cinnamon (fasted)",
+    l_t:"12pm", l:"Lunch — 200g steak + big ¼ chicken + 3 eggs",
+    din_t:"6pm", din:"Dinner — 200g steak + big ¼ chicken + 3 eggs + greens",
+    ni_t:"Night", ni:"Rooibos + chamomile tea (sleep)",
+    mnote:"Deficit days: low carb, fats moderate (not lean — protects hormones).  Sat refeed: rice up around the heavy lift, fats down.",
+    ks_tag:"Kill switch", ks:"Big lifts trending down week/week = deficit too steep → ease off, don't train harder. Autoregulate on Oura readiness."
   };
-  var DAYS=Object.keys(SEEDS);
-  var KEY="recomp_log_v1";
+  var UNITS={
+    header:["title","accent","sub"],
+    stats:["w_k","w_v","d_k","d_v","p_k","p_v","c_k","c_v"],
+    sec1:["s1t","s1h"],
+    mon:["mon_c","mon"], tue:["tue_c","tue"], wed:["wed_c","wed"], thu:["thu_c","thu"], fri:["fri_c","fri"], sat:["sat_c","sat"], sun:["sun_c","sun"],
+    sec2:["s2t","s2h"],
+    am:["am_t","am"], lunch:["l_t","l"], din:["din_t","din"], night:["ni_t","ni"],
+    mnote:["mnote"], ks:["ks_tag","ks"]
+  };
+  var DAYUNITS=["mon","tue","wed","thu","fri","sat","sun"];
+  var KEY="recomp_v2";
   var store={}, storageOK=true;
   try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); }catch(e){ storageOK=false; }
   try{ if(storageOK){ var r=localStorage.getItem(KEY); if(r) store=JSON.parse(r); } }catch(e){ store={}; }
+  // migrate old day log if present
+  try{ if(storageOK && (store.mon===undefined)){ var old=localStorage.getItem("recomp_log_v1"); if(old){ var o=JSON.parse(old); ["mon","tue","wed","thu","fri"].forEach(function(d){ if(o[d]!==undefined) store[d]=o[d]; }); } } }catch(e){}
+
   function persist(){ if(!storageOK) return; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
-  function val(d){ return (store[d]!==undefined && store[d]!==null)?store[d]:SEEDS[d]; }
-  function count(d){ var ta=document.getElementById("t-"+d); document.getElementById("c-"+d).textContent=ta.value.length+"/200"; }
-  function render(d){ var t=val(d); document.getElementById("v-"+d).textContent = t.trim()?t:"—"; }
-  function card(d){ return document.querySelector('.day[data-day="'+d+'"]'); }
+  function val(k){ return (store[k]!==undefined && store[k]!==null)?store[k]:(SEEDS[k]!==undefined?SEEDS[k]:""); }
+  function render(k){ var el=document.getElementById("d-"+k); if(el){ var t=val(k); el.textContent = (t&&t.trim())?t:"—"; } }
+  function unitEl(u){ return document.querySelector('[data-unit="'+u+'"]'); }
+  function count(d){ var ta=document.getElementById("i-"+d); var c=document.getElementById("c-"+d); if(ta&&c) c.textContent=ta.value.length+"/200"; }
+
+  Object.keys(SEEDS).forEach(function(k){ render(k); });
 
   function closeAll(){
-    document.querySelectorAll(".day.editing").forEach(function(c){
-      var d=c.getAttribute("data-day");
-      document.getElementById("t-"+d).value=val(d); count(d);
+    document.querySelectorAll(".editing").forEach(function(c){
+      var u=c.getAttribute("data-unit");
+      UNITS[u].forEach(function(k){ var i=document.getElementById("i-"+k); if(i) i.value=val(k); });
+      if(DAYUNITS.indexOf(u)>=0) count(u);
       c.classList.remove("editing");
     });
   }
-  function openEdit(d){
+  function openEdit(u){
     closeAll();
-    var ta=document.getElementById("t-"+d);
-    ta.value=val(d); count(d);
-    card(d).classList.add("editing");
-    ta.focus();
+    UNITS[u].forEach(function(k){ var i=document.getElementById("i-"+k); if(i) i.value=val(k); });
+    if(DAYUNITS.indexOf(u)>=0) count(u);
+    var el=unitEl(u); el.classList.add("editing");
+    var f=el.querySelector(".editor .inp"); if(f) f.focus();
+  }
+  function save(u){
+    UNITS[u].forEach(function(k){ var i=document.getElementById("i-"+k); if(i){ store[k]=i.value; render(k); } });
+    persist();
+    unitEl(u).classList.remove("editing");
   }
 
-  DAYS.forEach(function(d){ render(d); });
-
-  document.querySelectorAll(".editbtn").forEach(function(b){
-    b.addEventListener("click",function(){ openEdit(b.getAttribute("data-day")); });
+  document.querySelectorAll(".editbtn,.pencil").forEach(function(b){
+    b.addEventListener("click",function(){ openEdit(b.getAttribute("data-unit")); });
   });
   document.querySelectorAll(".cancel").forEach(function(b){
-    b.addEventListener("click",function(){
-      var d=b.getAttribute("data-day");
-      document.getElementById("t-"+d).value=val(d); count(d);
-      card(d).classList.remove("editing");
-    });
+    b.addEventListener("click",function(){ var u=b.getAttribute("data-unit"); UNITS[u].forEach(function(k){ var i=document.getElementById("i-"+k); if(i) i.value=val(k); }); if(DAYUNITS.indexOf(u)>=0) count(u); unitEl(u).classList.remove("editing"); });
   });
   document.querySelectorAll(".upd").forEach(function(b){
-    b.addEventListener("click",function(){
-      var d=b.getAttribute("data-day");
-      store[d]=document.getElementById("t-"+d).value; persist();
-      render(d); card(d).classList.remove("editing");
-    });
+    b.addEventListener("click",function(){ save(b.getAttribute("data-unit")); });
   });
-  DAYS.forEach(function(d){
-    document.getElementById("t-"+d).addEventListener("input",function(){ count(d); });
+  DAYUNITS.forEach(function(d){ var ta=document.getElementById("i-"+d); if(ta) ta.addEventListener("input",function(){ count(d); }); });
+
+  // hide-edit toggle
+  var app=document.getElementById("app"), tg=document.getElementById("toggle");
+  function applyHide(h){ if(h){ app.classList.add("hideedits"); tg.textContent="Show Edit Buttons"; } else { app.classList.remove("hideedits"); tg.textContent="Hide Edit Buttons"; } }
+  applyHide(val("_hide")===true || val("_hide")==="true");
+  tg.addEventListener("click",function(){
+    closeAll();
+    var h=!(app.classList.contains("hideedits"));
+    store["_hide"]=h; persist(); applyHide(h);
   });
 
   if(!storageOK){ document.getElementById("snote").textContent="Preview only — saves work once deployed/opened from file."; }
